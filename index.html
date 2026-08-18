@@ -3,6 +3,8 @@
 
 <head>
     <meta charset="UTF-8" />
+    <link rel="preconnect" href="https://cdn.tailwindcss.com">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <!-- Primary SEO Meta Tags -->
@@ -63,6 +65,46 @@
                 "ratingValue": "4.9",
                 "reviewCount": "1250"
             }
+        }
+    </script>
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": [
+                {
+                    "@type": "Question",
+                    "name": "How do you guarantee plagiarism-free and original content?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Every paper is written from scratch according to your specific instructions. We run all completed orders through advanced similarity and AI-detection tools (such as Turnitin and Originality.ai) to guarantee 100% original content before final delivery."
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "What is your revision policy if I need changes?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "We offer free, unlimited revisions within 14 days of delivery. If your professor requests updates or if any initial guidelines were missed, simply let us know on WhatsApp, and your assigned writer will adjust it immediately."
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "Which payment methods do you accept?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "We support flexible, secure, and encrypted payment channels including PayPal, Cash App, Major Credit/Debit Cards (Visa, Mastercard), and Cryptocurrency (Bitcoin/USDT)."
+                    }
+                },
+                {
+                    "@type": "Question",
+                    "name": "Is my personal information and order strictly confidential?",
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": "Yes, 100%. We adhere to strict non-disclosure policies. Your contact details and order data are encrypted and never shared with third parties, universities, or writers."
+                    }
+                }
+            ]
         }
     </script>
 
@@ -1604,7 +1646,6 @@
         });
 
         // --- WhatsApp order button ---
-// --- WhatsApp order button ---
         els.btnWhatsApp.addEventListener('click', async (e) => {
             e.preventDefault();
             if (els.btnWhatsApp.disabled) return;
@@ -1659,7 +1700,7 @@
             }
         });
 
-// --- Email order button ---
+        // --- Email order button ---
         els.btnEmail.addEventListener('click', async (e) => {
             e.preventDefault();
             if (els.btnEmail.disabled) return;

@@ -1308,6 +1308,11 @@
                 <i class="fa-brands fa-whatsapp text-lg" aria-hidden="true"></i>
                 <span>+1 570 813 6189</span>
             </a>
+            <a href="mailto:avrilwriters@zohomail.com"
+               class="flex items-center gap-2 text-slate-600 dark:text-slate-400 hover:text-brand-600 dark:hover:text-brand-500 transition-colors">
+                <i class="fa-solid fa-envelope text-lg" aria-hidden="true"></i>
+                <span>avrilwriters@zohomail.com</span>
+            </a>
         </div>
 
         <p class="text-xs text-slate-400 dark:text-slate-600">&copy; 2026 AvrilWriters. All rights reserved.</p>
@@ -1701,7 +1706,7 @@
                 if (d.instructions) body += `\nInstructions:\n${d.instructions}\n`;
 
                 window.location.href =
-                    `mailto:support@avrilwriters.com?subject=${subject}&body=${encodeURIComponent(body)}`;
+                    `mailto:avrilwriters@zohomail.com?subject=${subject}&body=${encodeURIComponent(body)}`;
             } catch (error) {
                 showAlert('Could not save your order. Please try again.', 'error');
             } finally {
@@ -1836,7 +1841,7 @@
                 } else {
                     text = "Opening your email client...";
                     setTimeout(() => window.location.href =
-                            'mailto:support@avrilwriters.com?subject=Inquiry%20about%20Academic%20Writing%20Services',
+                            'mailto:avrilwriters@zohomail.com?subject=Inquiry%20about%20Academic%20Writing%20Services',
                         300);
                 }
                 reply.innerHTML =
@@ -1989,7 +1994,7 @@
             window.open(`https://wa.me/15708136189?text=${encodeURIComponent(msg)}`, '_blank');
             setTimeout(() => {
                 window.location.href =
-                    `mailto:support@avrilwriters.com?subject=${encodeURIComponent(`Cash App Request: #${currentOrder._firestoreId}`)}&body=${encodeURIComponent(msg)}`;
+                    `mailto:avrilwriters@zohomail.com?subject=${encodeURIComponent(`Cash App Request: #${currentOrder._firestoreId}`)}&body=${encodeURIComponent(msg)}`;
             }, 400);
         });
 

@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard - AvrilWriters</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234f46e5'/%3E%3Cpath fill='white' d='M32 16a4 4 0 0 0-4 4v4h-4a2 2 0 0 0-2 2v20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V26a2 2 0 0 0-2-2h-4v-4a4 4 0 0 0-4-4zm0 4h0a.5.5 0 0 1 .5.5V24h-1v-3.5a.5.5 0 0 1 .5-.5zm-2 8.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z'/%3E%3C/svg%3E" />
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+        }
+
+        .status-pending {
+            background: #f59e0b;
+            color: #fff;
+        }
+
+        .status-progress {
+            background: #3b82f6;
+            color: #fff;
+        }
+
+        .status-fulfilled {
+            background: #8b5cf6;
+            color: #fff;
+        }
+
+        .status-completed {
+            background: #22c55e;
+            color: #fff;
+        }
+
+        .fade-in {
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .table-wrap {
+            max-height: 70vh;
+            overflow-y: auto;
+        }
+
+        .table-wrap::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .table-wrap::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+
+        .table-wrap::-webkit-scrollbar-thumb {
+            background: #888;
+            border-radius: 10px;
+        }
+
+        .dark .table-wrap::-webkit-scrollbar-track {
+            background: #1e293b;
+        }
+
+        .dark .table-wrap::-webkit-scrollbar-thumb {
+            background: #475569;
+        }
+    </style>
+</head>
+
+<body
+    class="bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen flex items-center justify-center p-4 transition-colors duration-300">
+
+    <!-- ================================================================ -->
+    <!-- LOGIN CARD -->
+    <!-- ================================================================ -->
+    <div id="loginGate" class="w-full max-w-md">
+        <div
+            class="bg-white dark:bg-slate-900 rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-800 p-8 transition-all duration-300">
+            <div class="text-center mb-8">
+                <span
+                    class="inline-flex items-center justify-center w-16 h-16 bg-brand-600 text-white rounded-2xl text-3xl shadow-lg shadow-brand-600/20">
+                    <i class="fa-solid fa-pen-nib"></i>
+                </span>
+                <h1 class="text-2xl font-black text-slate-900 dark:text-white mt-4">
+                    Avril<span class="text-brand-500">Writers</span>
+                </h1>
+                <p class="text-sm text-slate-500 dark:text-slate-400">Admin Access</p>
+            </div>
+
+            <form id="loginForm" class="space-y-4">
+                <div>
+                    <label for="adminEmail"
+                        class="block text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5">
+                        <i class="fa-regular fa-envelope mr-1"></i> Email
+                    </label>
+                    <input type="email" id="adminEmail" placeholder="admin@avrilwriters.com"
+                        class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-4 py-3 text-sm text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-500/50 transition" />
+                </div>
+                <div>
+                    <label for="adminPassword"
+                        class="block text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5">
+                        <i class="fa-regular fa-lock mr-1"></i> Password
+                    </label>
+                    <input type="password" id="adminPassword" placeholder="Enter your password"
+                        class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-4 py-3 text-sm text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-brand-500/50 transition" />
+                </div>
+                <div id="loginError"
+                    class="hidden bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 text-red-600 dark:text-red-400 text-sm px-4 py-2.5 rounded-xl flex items-center gap-2">
+                    <i class="fa-solid fa-circle-exclamation"></i>
+                    <span>Invalid email or password. Please try again.</span>
+                </div>
+                <button type="submit" id="loginBtn"
+                    class="w-full bg-gradient-to-r from-brand-600 to-indigo-600 hover:from-brand-500 hover:to-indigo-500 text-white font-bold py-3.5 rounded-xl transition-all duration-200 shadow-lg shadow-brand-600/20 flex items-center justify-center gap-2 text-sm">
+                    <i class="fa-solid fa-arrow-right-to-bracket"></i>
+                    <span>Unlock Dashboard</span>
+                </button>
+            </form>
+            <p
+                class="text-xs text-center text-slate-400 dark:text-slate-500 mt-6 border-t border-slate-100 dark:border-slate-800 pt-4">
+                <i class="fa-regular fa-shield-halved mr-1"></i> Secured with Firebase Authentication
+            </p>
+        </div>
+    </div>
+
+    <!-- ================================================================ -->
+    <!-- ADMIN DASHBOARD -->
+    <!-- ================================================================ -->
+    <div id="adminDashboard" class="hidden w-full max-w-7xl mx-auto">
+        <div
+            class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-6 shadow-xl mb-6">
+            <div class="flex flex-wrap items-center justify-between gap-4">
+                <div class="flex items-center gap-4">
+                    <span
+                        class="inline-flex items-center justify-center w-12 h-12 bg-brand-600 text-white rounded-2xl text-xl shadow-lg shadow-brand-600/20">
+                        <i class="fa-solid fa-gauge-high"></i>
+                    </span>
+                    <div>
+                        <h1 class="text-2xl font-black text-slate-900 dark:text-white">Admin Dashboard</h1>
+                        <p class="text-sm text-slate-500 dark:text-slate-400">Real‑time overview of all client orders
+                        </p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3">
+                    <button onclick="loadOrders()"
+                        class="bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 px-4 py-2.5 rounded-xl text-sm font-bold transition flex items-center gap-2 border border-slate-200 dark:border-slate-700">
+                        <i class="fa-solid fa-rotate"></i> Refresh
+                    </button>
+                    <button onclick="logoutAdmin()"
+                        class="bg-red-50 dark:bg-red-900/20 hover:bg-red-100 dark:hover:bg-red-900/30 text-red-600 dark:text-red-400 px-4 py-2.5 rounded-xl text-sm font-bold transition flex items-center gap-2 border border-red-200 dark:border-red-800">
+                        <i class="fa-solid fa-right-from-bracket"></i> Logout
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stats -->
+        <div id="statsContainer" class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+            <div
+                class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                <div class="text-xs text-slate-500 dark:text-slate-400">Total Orders</div>
+                <div id="statTotal" class="text-2xl font-black">0</div>
+            </div>
+            <div
+                class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                <div class="text-xs text-slate-500 dark:text-slate-400">Pending Payment</div>
+                <div id="statPending" class="text-2xl font-black text-amber-500">0</div>
+            </div>
+            <div
+                class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                <div class="text-xs text-slate-500 dark:text-slate-400">In Progress</div>
+                <div id="statProgress" class="text-2xl font-black text-blue-500">0</div>
+            </div>
+            <div
+                class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm">
+                <div class="text-xs text-slate-500 dark:text-slate-400">Completed</div>
+                <div id="statCompleted" class="text-2xl font-black text-green-500">0</div>
+            </div>
+        </div>
+
+        <!-- Orders Table -->
+        <div
+            class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden">
+            <div class="table-wrap">
+                <table class="w-full text-sm text-left">
+                    <thead
+                        class="bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800 sticky top-0 z-10">
+                        <tr>
+                            <th
+                                class="px-4 py-3.5 font-semibold text-xs uppercase tracking-wider text-slate-600 dark:text-slate-400">
+                                Order ID</th>
+                            <th
+                                class="px-4 py-3.5 font-semibold text-xs uppercase tracking-wider text-slate-600 dark:text-slate-400">
+                                Date</th>
+                            <th
+                                class="px-4 py-3.5 font-semibold text-xs uppercase tracking-wider text-slate-600 dark:text-slate-400">
+                                Subject</th>
+                            <th
+                                class="px-4 py-3.5 font-semibold text-xs uppercase tracking-wider text-slate-600 dark:text-slate-400">
+                                Pages</th>
+                            <th
+                                class="px-4 py-3.5 font-semibold text-xs uppercase tracking-wider text-slate-600 dark:text-slate-400">
+                                Price</th>
+                            <th
+                                class="px-4 py-3.5 font-semibold text-xs uppercase tracking-wider text-slate-600 dark:text-slate-400">
+                                Status</th>
+                            <th
+                                class="px-4 py-3.5 font-semibold text-xs uppercase tracking-wider text-slate-600 dark:text-slate-400 text-center">
+                                Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ordersTableBody" class="divide-y divide-slate-100 dark:divide-slate-800">
+                        <!-- Rows inserted by JS -->
+                    </tbody>
+                </table>
+            </div>
+            <div id="emptyState" class="text-center py-16 text-slate-400">
+                <i class="fa-solid fa-inbox text-5xl block mb-4 opacity-50"></i>
+                <p class="text-lg font-medium">No orders found yet.</p>
+                <p class="text-sm">Orders placed by clients will appear here automatically.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Confirmation Modal -->
+    <div id="confirmModal" class="fixed inset-0 z-50 flex items-center justify-center hidden">
+        <!-- Overlay -->
+        <div class="absolute inset-0 bg-black/60 backdrop-blur-sm"></div>
+        <!-- Card -->
+        <div
+            class="relative bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 w-full max-w-md mx-4 shadow-2xl fade-in">
+            <div class="text-center mb-6">
+                <span
+                    class="inline-flex items-center justify-center w-12 h-12 bg-amber-100 dark:bg-amber-900/30 text-amber-600 dark:text-amber-400 rounded-full text-2xl">
+                    <i class="fa-solid fa-circle-question"></i>
+                </span>
+                <h3 id="confirmTitle" class="text-lg font-bold text-slate-900 dark:text-white mt-3">Confirm Action</h3>
+                <p id="confirmMessage" class="text-sm text-slate-600 dark:text-slate-400 mt-1">Are you sure?</p>
+            </div>
+            <div class="flex gap-3 justify-center">
+                <button id="confirmCancelBtn"
+                    class="bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold px-6 py-2.5 rounded-xl transition text-sm">
+                    Cancel
+                </button>
+                <button id="confirmOkBtn"
+                    class="bg-gradient-to-r from-brand-600 to-indigo-600 hover:from-brand-500 hover:to-indigo-500 text-white font-bold px-6 py-2.5 rounded-xl transition text-sm shadow-lg shadow-brand-600/20">
+                    Confirm
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================================================================ -->
+    <!-- JAVASCRIPT -->
+    <!-- ================================================================ -->
+    <script>
+        // ==========================================================
+        // CUSTOM CONFIRMATION MODAL (replaces default confirm)
+        // ==========================================================
+        const confirmModal = document.getElementById('confirmModal');
+        const confirmTitle = document.getElementById('confirmTitle');
+        const confirmMessage = document.getElementById('confirmMessage');
+        const confirmOkBtn = document.getElementById('confirmOkBtn');
+        const confirmCancelBtn = document.getElementById('confirmCancelBtn');
+
+        function showConfirmModal(title, message) {
+            return new Promise((resolve) => {
+                // Set text
+                confirmTitle.textContent = title || 'Confirm Action';
+                confirmMessage.textContent = message || 'Are you sure?';
+                // Show modal
+                confirmModal.classList.remove('hidden');
+                // Focus the Cancel button for safety
+                confirmCancelBtn.focus();
+
+                // Resolve with true/false on button click
+                function handleOk() {
+                    cleanup();
+                    resolve(true);
+                }
+                function handleCancel() {
+                    cleanup();
+                    resolve(false);
+                }
+                function cleanup() {
+                    confirmModal.classList.add('hidden');
+                    confirmOkBtn.removeEventListener('click', handleOk);
+                    confirmCancelBtn.removeEventListener('click', handleCancel);
+                }
+                confirmOkBtn.addEventListener('click', handleOk);
+                confirmCancelBtn.addEventListener('click', handleCancel);
+            });
+        }
+        // ==========================================================
+        // 1. FIREBASE CONFIG (Replace with your own)
+        // ==========================================================
+        const firebaseConfig = {
+            apiKey: "AIzaSyBqIHhPgX8ajL3RVum7bD4MTD4MLoLao5k",
+            authDomain: "avrilwriters-b18f3.firebaseapp.com",
+            projectId: "avrilwriters-b18f3",
+            storageBucket: "avrilwriters-b18f3.firebasestorage.app",
+            messagingSenderId: "620070167665",
+            appId: "1:620070167665:web:41c22da2b5f5b414f227d0",
+            measurementId: "G-9C3VKYV216"
+        };
+
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.firestore();
+        const auth = firebase.auth();
+
+        db.enablePersistence().catch(err => console.warn('Persistence error:', err));
+
+        // ==========================================================
+        // 2. DOM REFS
+        // ==========================================================
+        const loginGate = document.getElementById('loginGate');
+        const dashboard = document.getElementById('adminDashboard');
+        const loginForm = document.getElementById('loginForm');
+        const loginBtn = document.getElementById('loginBtn');
+        const loginError = document.getElementById('loginError');
+        const emailInput = document.getElementById('adminEmail');
+        const passwordInput = document.getElementById('adminPassword');
+        const tbody = document.getElementById('ordersTableBody');
+        const emptyState = document.getElementById('emptyState');
+
+        // ==========================================================
+        // 3. AUTHENTICATION
+        // ==========================================================
+        function showLoginError(message) {
+            loginError.classList.remove('hidden');
+            loginError.querySelector('span').textContent = message;
+        }
+
+        function hideLoginError() {
+            loginError.classList.add('hidden');
+        }
+
+        async function loginAdmin(e) {
+            if (e) e.preventDefault();
+            hideLoginError();
+            const email = emailInput.value.trim();
+            const password = passwordInput.value.trim();
+            if (!email || !password) {
+                showLoginError('Please enter both email and password.');
+                return;
+            }
+            loginBtn.disabled = true;
+            loginBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Signing in...';
+            try {
+                await auth.signInWithEmailAndPassword(email, password);
+            } catch (error) {
+                let msg = 'Invalid credentials. Please try again.';
+                if (error.code === 'auth/user-not-found') msg = 'No admin account found with this email.';
+                if (error.code === 'auth/wrong-password') msg = 'Incorrect password.';
+                if (error.code === 'auth/too-many-requests') msg = 'Too many failed attempts. Please wait.';
+                showLoginError(msg);
+                loginBtn.disabled = false;
+                loginBtn.innerHTML = '<i class="fa-solid fa-arrow-right-to-bracket"></i> Unlock Dashboard';
+                console.error('Login error:', error);
+            }
+        }
+
+        function logoutAdmin() {
+            auth.signOut();
+        }
+
+        auth.onAuthStateChanged((user) => {
+            if (user) {
+                loginGate.classList.add('hidden');
+                dashboard.classList.remove('hidden');
+                loadOrders();
+                loginBtn.disabled = false;
+                loginBtn.innerHTML = '<i class="fa-solid fa-arrow-right-to-bracket"></i> Unlock Dashboard';
+            } else {
+                loginGate.classList.remove('hidden');
+                dashboard.classList.add('hidden');
+                passwordInput.value = '';
+            }
+        });
+
+        loginForm.addEventListener('submit', loginAdmin);
+        passwordInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') loginAdmin(e);
+        });
+
+        // ==========================================================
+        // 4. LOAD ORDERS (FIXED: store Firestore ID separately)
+        // ==========================================================
+        async function loadOrders() {
+            tbody.innerHTML = `
+                <tr>
+                    <td colspan="7" class="text-center py-8 text-slate-400">
+                        <i class="fa-solid fa-spinner fa-spin mr-2"></i> Loading orders...
+                    </td>
+                </tr>
+            `;
+            emptyState.style.display = 'none';
+
+            try {
+                const snapshot = await db.collection('orders')
+                    .orderBy('createdAt', 'desc')
+                    .get();
+
+                if (snapshot.empty) {
+                    tbody.innerHTML = '';
+                    emptyState.style.display = 'block';
+                    updateStats([]);
+                    return;
+                }
+
+                const orders = [];
+                snapshot.forEach(doc => {
+                    const data = doc.data();
+                    orders.push({
+                        _firestoreId: doc.id,   // <-- store Firestore ID separately
+                        ...data                 // data includes the custom 'id' field (e.g., "AW-9507")
+                    });
+                });
+
+                renderOrders(orders);
+                updateStats(orders);
+            } catch (error) {
+                console.error('Error loading orders:', error);
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="7" class="text-center py-8 text-red-500">
+                            <i class="fa-solid fa-circle-exclamation mr-2"></i> Failed to load orders.
+                            <button onclick="loadOrders()" class="underline font-bold">Retry</button>
+                        </td>
+                    </tr>
+                `;
+            }
+        }
+
+        // ==========================================================
+        // 5. RENDER ORDERS (FIXED: use _firestoreId for updates)
+        // ==========================================================
+        function renderOrders(orders) {
+            tbody.innerHTML = '';
+            emptyState.style.display = 'none';
+
+            orders.forEach(order => {
+                // Parse date
+                let date = new Date();
+                if (order.createdAt?.toDate) {
+                    date = order.createdAt.toDate();
+                } else if (order.createdAt) {
+                    date = new Date(order.createdAt);
+                }
+                const formattedDate = date.toLocaleDateString() + ' ' +
+                    date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+                const statusClass = {
+                    'Pending Payment': 'status-pending',
+                    'In Progress': 'status-progress',
+                    'Fulfilled': 'status-fulfilled',
+                    'Completed': 'status-completed'
+                }[order.status] || 'bg-slate-500 text-white';
+
+                const row = document.createElement('tr');
+                row.className = 'hover:bg-slate-50 dark:hover:bg-slate-800/50 transition fade-in';
+
+                // Use Firestore document ID as the order reference
+                const orderRef = order._firestoreId || 'Unknown';
+
+                row.innerHTML = `
+            <td class="px-4 py-3.5 font-mono font-bold text-brand-600 dark:text-brand-400 text-xs">${orderRef}</td>
+            <td class="px-4 py-3.5 text-xs text-slate-500 dark:text-slate-400">${formattedDate}</td>
+            <td class="px-4 py-3.5 font-medium">${order.subject || '-'}</td>
+            <td class="px-4 py-3.5">${order.pages || '-'}</td>
+            <td class="px-4 py-3.5 font-bold text-brand-600 dark:text-brand-400">${order.symbol || '$'}${order.price || 0}</td>
+            <td class="px-4 py-3.5">
+                <span class="px-3 py-1 rounded-full text-xs font-bold ${statusClass}">${order.status}</span>
+            </td>
+            <td class="px-4 py-3.5 text-center">
+                <div class="flex flex-wrap items-center justify-center gap-1.5">
+                    ${order.status === 'Pending Payment' ?
+                        `<button onclick="updateStatus('${orderRef}', 'In Progress')" class="bg-blue-500/10 hover:bg-blue-500/20 text-blue-600 dark:text-blue-400 text-xs px-3 py-1.5 rounded-lg font-medium transition">Start</button>` : ''}
+                    ${order.status === 'In Progress' ?
+                        `<button onclick="updateStatus('${orderRef}', 'Fulfilled')" class="bg-purple-500/10 hover:bg-purple-500/20 text-purple-600 dark:text-purple-400 text-xs px-3 py-1.5 rounded-lg font-medium transition">Fulfill</button>` : ''}
+                    ${order.status === 'Fulfilled' ?
+                        `<button onclick="updateStatus('${orderRef}', 'Completed')" class="bg-green-500/10 hover:bg-green-500/20 text-green-600 dark:text-green-400 text-xs px-3 py-1.5 rounded-lg font-medium transition">Complete</button>` : ''}
+                    ${order.status === 'Completed' ?
+                        `<span class="text-xs text-slate-400 font-medium"><i class="fa-regular fa-circle-check mr-1"></i>Done</span>` : ''}
+                </div>
+            </td>
+        `;
+                tbody.appendChild(row);
+            });
+        }
+
+        // ==========================================================
+        // 6. UPDATE ORDER STATUS (FIXED: uses Firestore doc ID)
+        // ==========================================================
+        async function updateStatus(docId, newStatus) {
+            const userConfirmed = await showConfirmModal(
+                'Change Order Status',
+                `Do you want to change this order to "${newStatus}"?`
+            );
+            if (!userConfirmed) return;   // User clicked Cancel
+
+            try {
+                await db.collection('orders').doc(docId).update({
+                    status: newStatus,
+                    updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+                });
+                await loadOrders();
+            } catch (error) {
+                console.error('Error updating status:', error);
+                alert('Failed to update status. Check console for details.');
+            }
+        }
+
+        // ==========================================================
+        // 7. UPDATE STATS
+        // ==========================================================
+        function updateStats(orders) {
+            const total = orders.length;
+            const pending = orders.filter(o => o.status === 'Pending Payment').length;
+            const progress = orders.filter(o => o.status === 'In Progress' || o.status === 'Fulfilled').length;
+            const completed = orders.filter(o => o.status === 'Completed').length;
+
+            document.getElementById('statTotal').textContent = total;
+            document.getElementById('statPending').textContent = pending;
+            document.getElementById('statProgress').textContent = progress;
+            document.getElementById('statCompleted').textContent = completed;
+        }
+    </script>
+</body>
+
+</html>

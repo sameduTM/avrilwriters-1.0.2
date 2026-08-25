@@ -266,7 +266,7 @@
                             <i class="fa-solid fa-calculator text-brand-500" aria-hidden="true"></i> Calculate Price
                         </h2>
                         <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">Estimate cost, then
-                            submit directly on WhatsApp.</p>
+                            choose how you would like to place and pay for your order.</p>
                     </div>
 
                     <!-- Currency Selector -->
@@ -444,6 +444,12 @@
                                     title="Please enter your email to enable ordering">
                                 <i class="fa-solid fa-envelope text-xl" aria-hidden="true"></i>
                                 <span>Order via Email</span>
+                            </button>
+                            <button type="button" id="btnOrderPaypal"
+                                    class="w-full sm:w-auto bg-[#0070ba] hover:bg-[#005ea6] text-white font-bold px-6 py-3.5 rounded-xl transition-all duration-200 flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed"
+                                    title="Please enter your email to enable ordering">
+                                <i class="fa-brands fa-paypal text-xl" aria-hidden="true"></i>
+                                <span>Pay with PayPal</span>
                             </button>
                         </div>
                     </div>
@@ -1404,7 +1410,7 @@
 
 <!-- ====== PAYPAL SDK ====== -->
 <script
-        src="https://www.paypal.com/sdk/js?client-id=BAAKRwGRpqmdEAnwV6PJfL7pvaLpH_6s6zr6mByLJd07irJIlpXnBz8bGUhOY3sM-WYI2XF5UUhc1_xzeI&currency=USD"
+        src="https://www.paypal.com/sdk/js?client-id=BAAsDuhc39Cst7R0TNDd9VXLrjggxRW8uQ3KYd2mPsv49F_gPw69LXkEXNgEtV8xWtS-etJOUL1vrObtN0&currency=USD"
         defer>
 </script>
 
@@ -1491,7 +1497,6 @@
             Editing: 0.6,
             'Proctored Test / Exam': 10
         };
-
         // --- DOM refs ---
         const els = {
             subject: document.getElementById('subject'),
@@ -1505,6 +1510,7 @@
             btnAdd: document.getElementById('btnAddPages'),
             btnWhatsApp: document.getElementById('btnOrderWhatsapp'),
             btnEmail: document.getElementById('btnOrderEmail'),
+            btnPaypal: document.getElementById('btnOrderPaypal'),
             name: document.getElementById('custName'),
             email: document.getElementById('custEmail'),
             phone: document.getElementById('custPhone'),
@@ -1603,7 +1609,7 @@
         restoreFormState();
 
         // --- NEW: Disable buttons until email is filled ---
-        const orderButtons = [els.btnWhatsApp, els.btnEmail];
+        const orderButtons = [els.btnWhatsApp, els.btnEmail, els.btnPaypal];
 
         function updateOrderButtons() {
             const hasEmail = els.email.value.trim().length > 0;
@@ -1753,6 +1759,42 @@
             } finally {
                 els.btnEmail.disabled = false;
                 els.btnEmail.innerHTML = '<i class="fa-solid fa-envelope text-xl"></i> Order via Email';
+            }
+        });
+
+        // --- PayPal order button ---
+        els.btnPaypal.addEventListener('click', async (e) => {
+            e.preventDefault();
+            if (els.btnPaypal.disabled) return;
+
+            const confirmed = await showConfirm(
+                'Confirm Order',
+                'Your order will be saved and you will be taken to PayPal to complete payment. Proceed?'
+            );
+            if (!confirmed) return;
+
+            els.btnPaypal.disabled = true;
+            els.btnPaypal.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Processing...';
+
+            const d = getOrderData();
+            if (d.currency !== 'USD') {
+                await showAlert('PayPal payments are currently available in USD only. Please select USD and try again.', 'error');
+                return;
+            }
+
+            try {
+                const docId = await saveOrder(d);
+                if (!docId) return;
+
+                window.dispatchEvent(new CustomEvent('order-created', {
+                    detail: { ...d, _firestoreId: docId, status: 'Pending Payment' }
+                }));
+                document.getElementById('track-order').scrollIntoView({ behavior: 'smooth' });
+            } catch (error) {
+                showAlert('Could not save your order. Please try again.', 'error');
+            } finally {
+                els.btnPaypal.disabled = false;
+                els.btnPaypal.innerHTML = '<i class="fa-brands fa-paypal text-xl"></i> Pay with PayPal';
             }
         });
 
@@ -1930,7 +1972,7 @@
             if (order.status === 'Pending Payment') {
                 payOptions.classList.remove('hidden');
                 completeOpt.classList.add('hidden');
-                renderPayPal(order.price);
+                renderPayPal(order.price, order.currency);
             } else if (order.status === 'Fulfilled') {
                 payOptions.classList.add('hidden');
                 completeOpt.classList.remove('hidden');
@@ -1945,8 +1987,13 @@
             card.classList.remove('hidden');
         }
 
-        function renderPayPal(amount) {
+        function renderPayPal(amount, currency = 'USD') {
             paypalContainer.innerHTML = '';
+            if (currency !== 'USD') {
+                paypalContainer.innerHTML =
+                    '<p class="text-xs text-amber-600 dark:text-amber-400">PayPal payments are currently available in USD only.</p>';
+                return;
+            }
             if (window.paypal) {
                 try {
                     paypal.Buttons({
@@ -1990,6 +2037,13 @@
                     '<p class="text-xs text-amber-600 dark:text-amber-400">PayPal loading... Please refresh or use Cash App.</p>';
             }
         }
+
+        window.addEventListener('order-created', function (event) {
+            const order = event.detail;
+            input.value = order._firestoreId;
+            document.getElementById('trackEmailInput').value = order.email;
+            renderStatus(order);
+        });
 
         async function trackOrder() {
             const id = input.value.trim();

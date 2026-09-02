@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+
+<head>
+    <meta charset="UTF-8" />
+    <link rel="preconnect" href="https://cdn.tailwindcss.com">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Orders - AvrilWriters</title>
+    <meta name="description" content="View your purchase history and download your study guides." />
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="dark">
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 backdrop-blur-md bg-gray-950/80 border-b border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <a href="/" class="text-xl font-bold text-green-500">AvrilWriters</a>
+                <div class="flex gap-4">
+                    <a href="/" class="text-gray-300 hover:text-white transition">Home</a>
+                    <a href="/payment.html" class="text-gray-300 hover:text-white transition">Study Guides</a>
+                    <a href="/my-orders.html" class="text-green-500 font-semibold">My Orders</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="bg-gradient-to-br from-gray-950 via-gray-900 to-gray-950 pt-20 pb-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h1 class="text-4xl md:text-5xl font-bold text-white mb-4">My Orders</h1>
+            <p class="text-xl text-gray-300">View your purchase history and download your study guides</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <section class="py-16 px-4 sm:px-6 lg:px-8 bg-gray-950 min-h-screen">
+        <div class="max-w-7xl mx-auto">
+            
+            <!-- Login Section (if not logged in) -->
+            <div id="loginSection" class="max-w-md mx-auto">
+                <div class="bg-gray-900 border border-gray-800 rounded-lg p-8">
+                    <h2 class="text-2xl font-bold text-white mb-6">Check Your Orders</h2>
+                    <p class="text-gray-400 mb-4">Enter the email address associated with your purchase to view your orders and download links.</p>
+                    
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-300 mb-2">Email Address</label>
+                            <input type="email" id="emailInput" placeholder="your-email@example.com" 
+                                   class="w-full px-4 py-2 bg-gray-800 border border-gray-700 rounded text-white placeholder-gray-500 focus:outline-none focus:border-green-500 transition">
+                        </div>
+                        <button onclick="searchOrders()" class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-3 rounded transition">
+                            View My Orders
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Orders List Section -->
+            <div id="ordersSection" class="hidden">
+                <div class="mb-8 flex justify-between items-center">
+                    <div>
+                        <h2 class="text-3xl font-bold text-white">Your Purchases</h2>
+                        <p class="text-gray-400 mt-2" id="orderEmail"></p>
+                    </div>
+                    <button onclick="logout()" class="px-6 py-2 bg-gray-700 hover:bg-gray-600 text-white rounded transition">
+                        Change Email
+                    </button>
+                </div>
+
+                <div id="ordersList" class="space-y-6">
+                    <!-- Orders will be loaded here -->
+                </div>
+
+                <!-- No Orders Message -->
+                <div id="noOrders" class="text-center py-12">
+                    <svg class="w-16 h-16 text-gray-600 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                    </svg>
+                    <p class="text-gray-400 text-lg mb-4">No orders found</p>
+                    <p class="text-gray-500 mb-6">Start by purchasing your first study guide</p>
+                    <a href="/payment.html" class="inline-block bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-8 rounded transition">
+                        Shop Now
+                    </a>
+                </div>
+            </div>
+
+            <!-- Loading Indicator -->
+            <div id="loadingIndicator" class="hidden text-center py-12">
+                <div class="inline-block">
+                    <div class="animate-spin">
+                        <svg class="w-12 h-12 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/>
+                        </svg>
+                    </div>
+                </div>
+                <p class="text-gray-400 mt-4">Loading your orders...</p>
+            </div>
+
+            <!-- Error Message -->
+            <div id="errorMessage" class="hidden max-w-md mx-auto">
+                <div class="bg-red-500/10 border border-red-500/20 rounded-lg p-6">
+                    <p class="text-red-400"></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-16 px-4 sm:px-6 lg:px-8 bg-gray-900 border-t border-gray-800">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-3xl font-bold text-white mb-8">Frequently Asked Questions</h2>
+            
+            <div class="space-y-4">
+                <details class="bg-gray-800 border border-gray-700 rounded-lg overflow-hidden group">
+                    <summary class="px-6 py-4 cursor-pointer flex justify-between items-center hover:bg-gray-750 transition">
+                        <span class="font-semibold text-white">How long are download links valid?</span>
+                        <span class="text-gray-400 group-open:rotate-180 transition">➤</span>
+                    </summary>
+                    <div class="px-6 py-4 bg-gray-750 border-t border-gray-700">
+                        <p class="text-gray-300">Download links are valid for 30 days from your purchase date. We recommend downloading and saving your files locally to ensure you don't lose access.</p>
+                    </div>
+                </details>
+
+                <details class="bg-gray-800 border border-gray-700 rounded-lg overflow-hidden group">
+                    <summary class="px-6 py-4 cursor-pointer flex justify-between items-center hover:bg-gray-750 transition">
+                        <span class="font-semibold text-white">Can I re-download my guides?</span>
+                        <span class="text-gray-400 group-open:rotate-180 transition">➤</span>
+                    </summary>
+                    <div class="px-6 py-4 bg-gray-750 border-t border-gray-700">
+                        <p class="text-gray-300">Yes! You can download your guides multiple times within the 30-day validity period. Check your order history or your email for the download links.</p>
+                    </div>
+                </details>
+
+                <details class="bg-gray-800 border border-gray-700 rounded-lg overflow-hidden group">
+                    <summary class="px-6 py-4 cursor-pointer flex justify-between items-center hover:bg-gray-750 transition">
+                        <span class="font-semibold text-white">What if I don't receive a confirmation email?</span>
+                        <span class="text-gray-400 group-open:rotate-180 transition">➤</span>
+                    </summary>
+                    <div class="px-6 py-4 bg-gray-750 border-t border-gray-700">
+                        <p class="text-gray-300">Check your spam/promotions folder. If you still can't find it, use this page to view your orders by entering your email address.</p>
+                    </div>
+                </details>
+
+                <details class="bg-gray-800 border border-gray-700 rounded-lg overflow-hidden group">
+                    <summary class="px-6 py-4 cursor-pointer flex justify-between items-center hover:bg-gray-750 transition">
+                        <span class="font-semibold text-white">Is there a refund policy?</span>
+                        <span class="text-gray-400 group-open:rotate-180 transition">➤</span>
+                    </summary>
+                    <div class="px-6 py-4 bg-gray-750 border-t border-gray-700">
+                        <p class="text-gray-300">We offer a 7-day money-back guarantee if you're not satisfied with your purchase. Contact our support team at support@avrilwriters.com.</p>
+                    </div>
+                </details>
+
+                <details class="bg-gray-800 border border-gray-700 rounded-lg overflow-hidden group">
+                    <summary class="px-6 py-4 cursor-pointer flex justify-between items-center hover:bg-gray-750 transition">
+                        <span class="font-semibold text-white">Can I share my download links with others?</span>
+                        <span class="text-gray-400 group-open:rotate-180 transition">➤</span>
+                    </summary>
+                    <div class="px-6 py-4 bg-gray-750 border-t border-gray-700">
+                        <p class="text-gray-300">No, download links are personal and tied to your purchase. Sharing them violates our terms of service. Each guide is licensed for individual use only.</p>
+                    </div>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-950 border-t border-gray-800 py-8 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+                <div>
+                    <h3 class="text-white font-bold mb-4">AvrilWriters</h3>
+                    <p class="text-gray-400">Premium academic resources and expert guidance for your success.</p>
+                </div>
+                <div>
+                    <h3 class="text-white font-bold mb-4">Support</h3>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="/payment.html" class="hover:text-white transition">Buy Study Guides</a></li>
+                        <li><a href="/my-orders.html" class="hover:text-white transition">My Orders</a></li>
+                        <li><a href="mailto:support@avrilwriters.com" class="hover:text-white transition">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-white font-bold mb-4">Get in Touch</h3>
+                    <p class="text-gray-400">Email: support@avrilwriters.com</p>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-8 text-center text-gray-500">
+                <p>&copy; 2024 AvrilWriters. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Study guides map for display
+        const STUDY_GUIDES = {
+            'nursing-care-plan': { name: 'Nursing Care Plan Guide', icon: '📋' },
+            'essay-masterclass': { name: 'Essay Writing Masterclass', icon: '✍️' },
+            'research-bundle': { name: 'Research Paper Bundle', icon: '📚' }
+        };
+
+        /**
+         * Search for orders by email
+         */
+        function searchOrders() {
+            const email = document.getElementById('emailInput').value.trim();
+            
+            if (!email) {
+                showError('Please enter your email address');
+                return;
+            }
+
+            if (!isValidEmail(email)) {
+                showError('Please enter a valid email address');
+                return;
+            }
+
+            showLoading(true);
+            
+            // Simulate fetching from server
+            // In production: fetch(`/api/purchases/${email}`)
+            const purchases = getPurchasesFromStorage(email);
+            
+            setTimeout(() => {
+                showLoading(false);
+                
+                if (purchases && purchases.length > 0) {
+                    displayOrders(email, purchases);
+                } else {
+                    showLoginForm();
+                    showError('No orders found for this email address. Start shopping to make your first purchase!');
+                }
+            }, 500);
+        }
+
+        /**
+         * Display orders
+         */
+        function displayOrders(email, purchases) {
+            document.getElementById('loginSection').classList.add('hidden');
+            document.getElementById('ordersSection').classList.remove('hidden');
+            document.getElementById('orderEmail').textContent = `Email: ${email}`;
+
+            const ordersList = document.getElementById('ordersList');
+            const noOrders = document.getElementById('noOrders');
+
+            if (purchases.length === 0) {
+                ordersList.classList.add('hidden');
+                noOrders.classList.remove('hidden');
+                return;
+            }
+
+            ordersList.classList.remove('hidden');
+            noOrders.classList.add('hidden');
+
+            ordersList.innerHTML = purchases.map(purchase => `
+                <div class="bg-gray-900 border border-gray-800 rounded-lg p-6">
+                    <div class="flex justify-between items-start mb-6">
+                        <div>
+                            <h3 class="text-2xl font-bold text-white mb-2">Order #${purchase.orderId.substring(0, 8)}</h3>
+                            <p class="text-gray-400">${formatDate(purchase.timestamp)}</p>
+                        </div>
+                        <div class="text-right">
+                            <div class="text-3xl font-bold text-green-500">$${purchase.items.reduce((sum, item) => sum + (item.price * item.quantity), 0).toFixed(2)}</div>
+                            <div class="text-sm text-green-400 mt-1">✓ Completed</div>
+                        </div>
+                    </div>
+
+                    <div class="border-t border-gray-800 pt-6">
+                        <h4 class="font-semibold text-white mb-4">Items Purchased</h4>
+                        <div class="space-y-3">
+                            ${purchase.items.map(item => {
+                                const guide = STUDY_GUIDES[item.id] || { name: item.name, icon: '📄' };
+                                return `
+                                    <div class="flex justify-between items-center p-3 bg-gray-800 rounded">
+                                        <div>
+                                            <span class="text-lg mr-2">${guide.icon}</span>
+                                            <span class="text-white">${guide.name}</span>
+                                            <span class="text-gray-400 text-sm ml-2">× ${item.quantity}</span>
+                                        </div>
+                                        <span class="text-green-500">$${(item.price * item.quantity).toFixed(2)}</span>
+                                    </div>
+                                `;
+                            }).join('')}
+                        </div>
+                    </div>
+
+                    <div class="mt-6 pt-6 border-t border-gray-800">
+                        <h4 class="font-semibold text-white mb-4">Downloads</h4>
+                        <p class="text-gray-400 text-sm mb-4">Valid until: ${formatDate(new Date(purchase.timestamp).getTime() + 30 * 24 * 60 * 60 * 1000)}</p>
+                        <button class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-2 rounded transition"
+                                onclick="alert('In a production environment, download links from the confirmation email would be available here.')">
+                            ⬇ Download Now
+                        </button>
+                        <p class="text-gray-500 text-xs mt-3 text-center">Check your email for direct download links</p>
+                    </div>
+
+                    <div class="mt-6 pt-6 border-t border-gray-800 flex gap-4">
+                        <button class="flex-1 bg-gray-700 hover:bg-gray-600 text-white font-bold py-2 rounded transition"
+                                onclick="resendConfirmation('${purchase.orderId}', '${purchase.customerEmail}')">
+                            📧 Resend Email
+                        </button>
+                        <button class="flex-1 bg-gray-700 hover:bg-gray-600 text-white font-bold py-2 rounded transition"
+                                onclick="downloadInvoice('${purchase.orderId}')">
+                            📄 Invoice
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        /**
+         * Get purchases from localStorage
+         */
+        function getPurchasesFromStorage(email) {
+            const purchases = JSON.parse(localStorage.getItem('avrilWritersPurchases') || '[]');
+            return purchases.filter(p => p.customerEmail && p.customerEmail.toLowerCase() === email.toLowerCase());
+        }
+
+        /**
+         * Show login form
+         */
+        function showLoginForm() {
+            document.getElementById('loginSection').classList.remove('hidden');
+            document.getElementById('ordersSection').classList.add('hidden');
+            document.getElementById('noOrders').classList.add('hidden');
+            document.getElementById('ordersList').innerHTML = '';
+        }
+
+        /**
+         * Logout / change email
+         */
+        function logout() {
+            document.getElementById('emailInput').value = '';
+            showLoginForm();
+            document.getElementById('errorMessage').classList.add('hidden');
+        }
+
+        /**
+         * Show loading indicator
+         */
+        function showLoading(show) {
+            document.getElementById('loadingIndicator').classList.toggle('hidden', !show);
+        }
+
+        /**
+         * Show error message
+         */
+        function showError(message) {
+            const errorDiv = document.getElementById('errorMessage');
+            errorDiv.querySelector('p').textContent = message;
+            errorDiv.classList.remove('hidden');
+        }
+
+        /**
+         * Validate email
+         */
+        function isValidEmail(email) {
+            return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+        }
+
+        /**
+         * Format date
+         */
+        function formatDate(date) {
+            if (typeof date === 'string') date = new Date(date);
+            return new Intl.DateTimeFormat('en-US', {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            }).format(date);
+        }
+
+        /**
+         * Resend confirmation email
+         */
+        function resendConfirmation(orderId, email) {
+            alert('Confirmation email would be resent. In production, this would call /api/resend-email');
+        }
+
+        /**
+         * Download invoice
+         */
+        function downloadInvoice(orderId) {
+            alert('Invoice PDF would be generated and downloaded. Order: ' + orderId);
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+
+<head>
+    <meta charset="UTF-8" />
+    <link rel="preconnect" href="https://cdn.tailwindcss.com">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Buy Study Guides - AvrilWriters</title>
+    <meta name="description"
+        content="Purchase premium study guides, nursing care plans, and academic resources from AvrilWriters." />
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2316a34a'/%3E%3Cpath d='M18 46l8-2 20-20-6-6-20 20-2 8z' fill='white'/%3E%3Cpath d='M40 18l-6 6 6 6 6-6-6-6z' fill='white'/%3E%3C/svg%3E" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            background:
+                radial-gradient(circle at top, rgba(16,185,129,0.16), transparent 25%),
+                linear-gradient(180deg, #020817 0%, #0f172a 100%);
+        }
+
+        .soft-panel {
+            background: rgba(15, 23, 42, 0.9);
+            border: 1px solid rgba(148, 163, 184, 0.18);
+            box-shadow: 0 20px 40px rgba(2, 6, 23, 0.35);
+        }
+
+        .guide-card {
+            background: linear-gradient(180deg, rgba(17,24,39,0.96), rgba(15,23,42,0.98));
+            border: 1px solid rgba(148,163,184,0.18);
+            box-shadow: 0 12px 28px rgba(15, 23, 42, 0.28);
+            transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .guide-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(16, 185, 129, 0.7);
+            box-shadow: 0 16px 34px rgba(16, 185, 129, 0.12);
+        }
+
+        .primary-btn {
+            background: linear-gradient(135deg, #16a34a 0%, #22c55e 100%);
+            box-shadow: 0 12px 24px rgba(34, 197, 94, 0.25);
+        }
+
+        .primary-btn:hover {
+            filter: brightness(1.06);
+        }
+
+        .price-pill {
+            background: rgba(16, 185, 129, 0.12);
+            border: 1px solid rgba(34, 197, 94, 0.25);
+        }
+    </style>
+</head>
+
+<body class="dark text-white antialiased">
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 backdrop-blur-md bg-gray-950/80 border-b border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <a href="/" class="text-xl font-bold text-green-500">AvrilWriters</a>
+                <div class="flex gap-4">
+                    <a href="/" class="text-gray-300 hover:text-white transition">Home</a>
+                    <a href="/payment.html" class="text-green-500 font-semibold">Study Guides</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-20 pb-14">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="soft-panel rounded-3xl p-6 md:p-10">
+                <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8">
+                    <div class="max-w-2xl">
+                        <span class="inline-flex items-center px-3 py-1 rounded-full bg-green-500/10 text-green-400 text-xs font-semibold uppercase tracking-[0.18em] border border-green-500/20">Study guide marketplace</span>
+                        <h1 class="mt-4 text-4xl md:text-5xl font-black tracking-tight text-white">Premium study guides for smarter exam prep</h1>
+                        <p class="mt-4 text-lg text-slate-300">Access focused nursing and academic resources designed to help you pass faster with clarity and confidence.</p>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-3 min-w-full lg:min-w-[340px]">
+                        <div class="rounded-2xl border border-slate-700 bg-slate-900/70 p-3 text-center">
+                            <div class="text-2xl font-black text-green-400">13</div>
+                            <div class="text-[10px] uppercase tracking-[0.14em] text-slate-400">guides</div>
+                        </div>
+                        <div class="rounded-2xl border border-slate-700 bg-slate-900/70 p-3 text-center">
+                            <div class="text-2xl font-black text-green-400">24/7</div>
+                            <div class="text-[10px] uppercase tracking-[0.14em] text-slate-400">access</div>
+                        </div>
+                        <div class="rounded-2xl border border-slate-700 bg-slate-900/70 p-3 text-center">
+                            <div class="text-2xl font-black text-green-400">USD</div>
+                            <div class="text-[10px] uppercase tracking-[0.14em] text-slate-400">secure</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="py-12 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex items-end justify-between gap-4 mb-8">
+                <div>
+                    <p class="text-xs font-semibold uppercase tracking-[0.18em] text-green-400">Available resources</p>
+                    <h2 class="mt-2 text-3xl font-black text-white">Choose a study guide</h2>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+                <!-- Guide 1 -->
+                <div class="guide-card rounded-2xl overflow-hidden">
+                    <div class="bg-gradient-to-r from-blue-500 to-blue-600 h-32 flex items-center justify-center">
+                        <span class="text-4xl">📚</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-bold text-white mb-2">RN Adult Medical-Surgical 2023</h3>
+                        <p class="text-gray-400 mb-5 text-sm">Adult health review guide</p>
+                        <div class="flex items-center justify-between mb-5">
+                            <span class="text-2xl font-bold text-green-400">$80</span>
+                            <span class="price-pill inline-flex items-center rounded-full px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-green-300">PDF</span>
+                        </div>
+                        <button class="primary-btn w-full text-white font-bold py-2.5 rounded-xl text-sm transition" 
+                                onclick="addToCart('rn-adult-medical-surgical-2023', 'RN Adult Medical-Surgical 2023', 80)">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Guide 2 -->
+                <div class="guide-card rounded-2xl overflow-hidden">
+                    <div class="bg-gradient-to-r from-purple-500 to-purple-600 h-32 flex items-center justify-center">
+                        <span class="text-4xl">🧠</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-bold text-white mb-2">2026 PN Mental Health Actual Questions</h3>
+                        <p class="text-gray-400 mb-5 text-sm">Mental health nursing review guide</p>
+                        <div class="flex items-center justify-between mb-5">
+                            <span class="text-2xl font-bold text-green-400">$80</span>
+                            <span class="price-pill inline-flex items-center rounded-full px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-green-300">PDF</span>
+                        </div>
+                        <button class="primary-btn w-full text-white font-bold py-2.5 rounded-xl text-sm transition" 
+                                onclick="addToCart('pn-mental-health-2026', '2026 PN Mental Health Actual Questions', 80)">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Guide 3 -->
+                <div class="bg-gray-900 border border-gray-800 rounded-lg overflow-hidden hover:border-green-500 transition">
+                    <div class="bg-gradient-to-r from-red-500 to-red-600 h-32 flex items-center justify-center">
+                        <span class="text-4xl">❤️</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-bold text-white mb-2">2026 PN Adult Medical-Surgical Volume II</h3>
+                        <p class="text-gray-400 mb-4 text-sm">PN medical-surgical review guide</p>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-2xl font-bold text-green-500">$80</span>
+                            <span class="text-xs text-gray-400">PDF</span>
+                        </div>
+                        <button class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-2 rounded text-sm transition" 
+                                onclick="addToCart('pn-adult-medical-surgical-volume-ii-2026', '2026 PN Adult Medical-Surgical Volume II', 80)">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Guide 4 -->
+                <div class="bg-gray-900 border border-gray-800 rounded-lg overflow-hidden hover:border-green-500 transition">
+                    <div class="bg-gradient-to-r from-amber-500 to-amber-600 h-32 flex items-center justify-center">
+                        <span class="text-4xl">📊</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-bold text-white mb-2">2026 PN Comprehensive Predictor (VATI Exit)</h3>
+                        <p class="text-gray-400 mb-4 text-sm">Comprehensive predictor review</p>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-2xl font-bold text-green-500">$90</span>
+                            <span class="text-xs text-gray-400">PDF</span>
+                        </div>
+                        <button class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-2 rounded text-sm transition" 
+                                onclick="addToCart('pn-comprehensive-predictor-2026', '2026 PN Comprehensive Predictor', 90)">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Guide 5 -->
+                <div class="bg-gray-900 border border-gray-800 rounded-lg overflow-hidden hover:border-green-500 transition">
+                    <div class="bg-gradient-to-r from-indigo-500 to-indigo-600 h-32 flex items-center justify-center">
+                        <span class="text-4xl">🎯</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-bold text-white mb-2">ATI VATI Predictor Exam Actual Questions</h3>
+                        <p class="text-gray-400 mb-4 text-sm">ATI VATI predictor review</p>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-2xl font-bold text-green-500">$90</span>
+                            <span class="text-xs text-gray-400">PDF</span>
+                        </div>
+                        <button class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-2 rounded text-sm transition" 
+                                onclick="addToCart('ati-vati-predictor-2026', 'ATI VATI Predictor Exam', 90)">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Guide 6 -->
+                <div class="bg-gray-900 border border-gray-800 rounded-lg overflow-hidden hover:border-green-500 transition">
+                    <div class="bg-gradient-to-r from-cyan-500 to-cyan-600 h-32 flex items-center justify-center">
+                        <span class="text-4xl">✅</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-bold text-white mb-2">RN Fundamentals NGN 2026</h3>
+                        <p class="text-gray-400 mb-4 text-sm">RN fundamentals review guide</p>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-2xl font-bold text-green-500">$90</span>
+                            <span class="text-xs text-gray-400">PDF</span>
+                        </div>
+                        <button class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-2 rounded text-sm transition" 
+                                onclick="addToCart('rn-fundamentals-ngn-2026', 'RN Fundamentals NGN 2026', 90)">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Guide 7 -->
+                <div class="bg-gray-900 border border-gray-800 rounded-lg overflow-hidden hover:border-green-500 transition">
+                    <div class="bg-gradient-to-r from-pink-500 to-pink-600 h-32 flex items-center justify-center">
+                        <span class="text-4xl">💊</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-bold text-white mb-2">ExCPT Pharmacy Technician Exam</h3>
+                        <p class="text-gray-400 mb-4 text-sm">Pharmacy technician certification</p>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-2xl font-bold text-green-500">$80</span>
+                            <span class="text-xs text-gray-400">PDF</span>
+                        </div>
+                        <button class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-2 rounded text-sm transition" 
+                                onclick="addToCart('excpt-pharmacy-technician', 'ExCPT Pharmacy Technician Exam', 80)">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Guide 8 -->
+                <div class="bg-gray-900 border border-gray-800 rounded-lg overflow-hidden hover:border-green-500 transition">
+                    <div class="bg-gradient-to-r from-green-500 to-green-600 h-32 flex items-center justify-center">
+                        <span class="text-4xl">📖</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-bold text-white mb-2">SPANS Volume 2 Actual Questions</h3>
+                        <p class="text-gray-400 mb-4 text-sm">SPANS volume 2 review</p>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-2xl font-bold text-green-500">$80</span>
+                            <span class="text-xs text-gray-400">PDF</span>
+                        </div>
+                        <button class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-2 rounded text-sm transition" 
+                                onclick="addToCart('spans-volume-2-2026', 'SPANS Volume 2', 80)">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Guide 9 -->
+                <div class="bg-gray-900 border border-gray-800 rounded-lg overflow-hidden hover:border-green-500 transition">
+                    <div class="bg-gradient-to-r from-yellow-500 to-yellow-600 h-32 flex items-center justify-center">
+                        <span class="text-4xl">📝</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-bold text-white mb-2">SPANS English, Math & Science 2026</h3>
+                        <p class="text-gray-400 mb-4 text-sm">Comprehensive subject review</p>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-2xl font-bold text-green-500">$80</span>
+                            <span class="text-xs text-gray-400">PDF</span>
+                        </div>
+                        <button class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-2 rounded text-sm transition" 
+                                onclick="addToCart('spans-english-math-science-2026', 'SPANS English, Math & Science', 80)">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Guide 10 -->
+                <div class="bg-gray-900 border border-gray-800 rounded-lg overflow-hidden hover:border-green-500 transition">
+                    <div class="bg-gradient-to-r from-teal-500 to-teal-600 h-32 flex items-center justify-center">
+                        <span class="text-4xl">🧬</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-bold text-white mb-2">RN Mental Health 2026</h3>
+                        <p class="text-gray-400 mb-4 text-sm">RN mental health review guide</p>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-2xl font-bold text-green-500">$80</span>
+                            <span class="text-xs text-gray-400">PDF</span>
+                        </div>
+                        <button class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-2 rounded text-sm transition" 
+                                onclick="addToCart('rn-mental-health-2026', 'RN Mental Health 2026', 80)">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Guide 11 -->
+                <div class="bg-gray-900 border border-gray-800 rounded-lg overflow-hidden hover:border-green-500 transition">
+                    <div class="bg-gradient-to-r from-orange-500 to-orange-600 h-32 flex items-center justify-center">
+                        <span class="text-4xl">🏥</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-bold text-white mb-2">ATI LPN Predictor 2026</h3>
+                        <p class="text-gray-400 mb-4 text-sm">LPN predictor review guide</p>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-2xl font-bold text-green-500">$80</span>
+                            <span class="text-xs text-gray-400">PDF</span>
+                        </div>
+                        <button class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-2 rounded text-sm transition" 
+                                onclick="addToCart('ati-lpn-predictor-2026', 'ATI LPN Predictor 2026', 80)">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Guide 12 -->
+                <div class="bg-gray-900 border border-gray-800 rounded-lg overflow-hidden hover:border-green-500 transition">
+                    <div class="bg-gradient-to-r from-violet-500 to-violet-600 h-32 flex items-center justify-center">
+                        <span class="text-4xl">👨‍⚕️</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-bold text-white mb-2">2026 PN Adult Medical-Surgical</h3>
+                        <p class="text-gray-400 mb-4 text-sm">PN medical-surgical review</p>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-2xl font-bold text-green-500">$80</span>
+                            <span class="text-xs text-gray-400">PDF</span>
+                        </div>
+                        <button class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-2 rounded text-sm transition" 
+                                onclick="addToCart('pn-adult-medical-surgical-2026', '2026 PN Adult Medical-Surgical', 80)">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Guide 13 -->
+                <div class="bg-gray-900 border border-gray-800 rounded-lg overflow-hidden hover:border-green-500 transition">
+                    <div class="bg-gradient-to-r from-blue-600 to-blue-700 h-32 flex items-center justify-center">
+                        <span class="text-4xl">🩺</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-lg font-bold text-white mb-2">2026 RN Adult Medical-Surgical</h3>
+                        <p class="text-gray-400 mb-4 text-sm">RN medical-surgical review</p>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-2xl font-bold text-green-500">$90</span>
+                            <span class="text-xs text-gray-400">PDF</span>
+                        </div>
+                        <button class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-2 rounded text-sm transition" 
+                                onclick="addToCart('rn-adult-medical-surgical-2026', '2026 RN Adult Medical-Surgical', 90)">
+                            Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Shopping Cart Section -->
+    <section class="py-16 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-4xl mx-auto">
+            <div class="soft-panel rounded-3xl p-6 md:p-8">
+                <h2 class="text-3xl font-black text-white mb-8">Shopping Cart</h2>
+
+                <div id="cartContainer">
+                    <div id="cartEmpty" class="text-center py-12">
+                        <p class="text-gray-300 text-lg mb-2">Your cart is empty</p>
+                        <p class="text-gray-500">Add study guides above to get started</p>
+                    </div>
+
+                    <div id="cartItems" class="hidden space-y-4">
+                        <!-- Cart items will be added here by JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Cart Summary -->
+                <div id="cartSummary" class="hidden mt-8 rounded-2xl bg-slate-900/80 border border-slate-700 p-6">
+                    <div class="flex justify-between items-center mb-4 pb-4 border-b border-slate-700">
+                        <span class="text-gray-300">Subtotal:</span>
+                        <span class="text-white text-lg font-semibold" id="subtotal">$0.00</span>
+                    </div>
+                    <div class="flex justify-between items-center mb-6">
+                        <span class="text-2xl font-bold text-white">Total:</span>
+                        <span class="text-3xl font-bold text-green-400" id="total">$0.00</span>
+                    </div>
+
+                    <!-- PayPal Buttons Container -->
+                    <div id="paypal-buttons-container"></div>
+
+                    <!-- Alternative Payment Methods -->
+                    <div class="mt-6 pt-6 border-t border-slate-700">
+                        <p class="text-sm text-gray-400 text-center mb-4">Other payment options coming soon</p>
+                    </div>
+                </div>
+
+            <!-- Continue Shopping -->
+            <div id="continueShopping" class="hidden mt-8">
+                <a href="/payment.html" class="inline-block bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-8 rounded transition">
+                    ← Continue Shopping
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Success Message Modal -->
+    <div id="successModal" class="hidden fixed inset-0 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center z-50">
+        <div class="soft-panel rounded-3xl p-8 max-w-md w-[92%]">
+            <div class="text-center">
+                <div class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-green-500/10 border border-green-500/20">
+                    <svg class="w-8 h-8 text-green-400" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/>
+                    </svg>
+                </div>
+                <h3 class="text-2xl font-black text-white mb-2">Purchase Successful!</h3>
+                <p class="text-gray-300 mb-6">Your study guides have been sent to your email with download links and access credentials.</p>
+                <div id="downloadLinks" class="mb-6 text-left bg-slate-900/80 border border-slate-700 p-4 rounded-2xl">
+                    <!-- Download links will be inserted here -->
+                </div>
+                <button onclick="closeModal()" class="primary-btn w-full text-white font-bold py-3 rounded-xl transition">
+                    Done
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-950 border-t border-gray-800 py-8 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+                <div>
+                    <h3 class="text-white font-bold mb-4">AvrilWriters</h3>
+                    <p class="text-gray-400">Premium academic resources and expert guidance for your success.</p>
+                </div>
+                <div>
+                    <h3 class="text-white font-bold mb-4">Support</h3>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition">FAQ</a></li>
+                        <li><a href="#" class="hover:text-white transition">Contact Us</a></li>
+                        <li><a href="#" class="hover:text-white transition">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-white font-bold mb-4">Get in Touch</h3>
+                    <p class="text-gray-400"><a href="mailto:avrilwriters@zohomail.com">avrilwriters@zohomail.com</a></p>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-8 text-center text-gray-500">
+                <p>&copy; 2026 AvrilWriters. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- PayPal SDK -->
+    <script src="https://www.paypal.com/sdk/js?client-id=BAAsDuhc39Cst7R0TNDd9VXLrjggxRW8uQ3KYd2mPsv49F_gPw69LXkEXNgEtV8xWtS-etJOUL1vrObtN0&currency=USD"></script>
+
+    <!-- Shopping Cart & Payment Script -->
+    <script src="/js/payment-system.js"></script>
+
+</body>
+
+</html>

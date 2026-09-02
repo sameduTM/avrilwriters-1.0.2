@@ -15,6 +15,7 @@ const nodemailer = require('nodemailer');
 const paypal = require('paypal-rest-sdk');
 const fs = require('fs');
 const path = require('path');
+const nunjucks = require('nunjucks');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -22,7 +23,16 @@ const PORT = process.env.PORT || 3000;
 // Middleware
 app.use(express.json());
 app.use(cors());
-app.use(express.static('public'));
+app.use(express.static(path.join(__dirname, 'templates')));
+app.use('/js', express.static(path.join(__dirname, 'templates', 'js')));
+app.use('/images', express.static(path.join(__dirname, 'images')));
+
+// view template engine
+app.set('view engine', 'nunjucks')
+nunjucks.configure('templates', {
+    autoescape: true,
+    express: app
+});
 
 // Configure PayPal
 paypal.configure({
@@ -65,10 +75,31 @@ function savePurchases() {
  * API Routes
  */
 
+app.get('/', (req, res) => {
+    res.render('index.html');
+});
+
+app.get('/index.html', (req, res) => {
+    res.render('index.html');
+});
+
+app.get('/payment', (req, res) => {
+    res.render('payment.html');
+});
+
+app.get('/payment.html', (req, res) => {
+    res.render('payment.html');
+});
+
+app.get('/blog/nursing-care-plan-guide', (req, res) => {
+    res.render('blog/nursing-care-plan-guide.html');
+});
+
 // GET: Health check
 app.get('/api/health', (req, res) => {
     res.json({ status: 'OK', timestamp: new Date() });
 });
+
 
 // POST: Create PayPal payment (if not using SDK buttons)
 app.post('/api/create-payment', (req, res) => {

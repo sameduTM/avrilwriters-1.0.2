@@ -24,6 +24,7 @@ const PORT = process.env.PORT || 3000;
 app.use(express.json());
 app.use(cors());
 app.use(express.static(path.join(__dirname, 'templates')));
+app.use('/blog', express.static(path.join(__dirname, 'templates', 'blog')));
 app.use('/js', express.static(path.join(__dirname, 'templates', 'js')));
 app.use('/images', express.static(path.join(__dirname, 'images')));
 
@@ -79,20 +80,18 @@ app.get('/', (req, res) => {
     res.render('index.html');
 });
 
-app.get('/index.html', (req, res) => {
-    res.render('index.html');
-});
 
 app.get('/payment', (req, res) => {
     res.render('payment.html');
 });
 
-app.get('/payment.html', (req, res) => {
-    res.render('payment.html');
-});
 
 app.get('/blog/nursing-care-plan-guide', (req, res) => {
-    res.render('blog/nursing-care-plan-guide.html');
+    res.render('nursing-care-plan-guide.html');
+});
+
+app.get('/blog/literature-review-guide', (req, res) => {
+    res.render('literature-review-guide.html');
 });
 
 // GET: Health check
